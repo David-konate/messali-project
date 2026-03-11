@@ -1,0 +1,290 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap");
+
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   MESSALI — Feuille de styles globale
+   "L'élégance d'un style intemporel"
+───────────────────────────────────────────── */
+
+
+/* ── Variables ─────────────────────────────── */
+:root {
+  /* Palette */
+  --noir:       #0d0d0d;
+  --blanc-casse:#f5f0e8;
+  --ecru:       #ede8dc;
+  --beige:      #c8b89a;
+  --beige-clair:#e8dfd0;
+  --gris:       #8a8680;
+  --gris-clair: #d4d0ca;
+  --bleu:       #1a2535;
+  --or:         #b8976a;
+  --or-clair:   #d4b483;
+
+  /* Typographie */
+  --font-serif:  "Cormorant Garamond", Georgia, serif;
+  --font-sans:   "Montserrat", sans-serif;
+
+  /* Espacements */
+  --section-pad: clamp(4rem, 8vw, 8rem);
+  --content-max: 1280px;
+
+  /* Transitions */
+  --ease-elegant: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration:     0.5s;
+}
+
+/* ── Reset & Base ──────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  background-color: var(--blanc-casse);
+  color: var(--noir);
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ecru);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--beige);
+}
+
+/* ── Sélection ─────────────────────────────── */
+::selection {
+  background: var(--noir);
+  color: var(--blanc-casse);
+}
+
+/* ── Typographie ───────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--noir);
+}
+
+h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); }
+h2 { font-size: clamp(2rem,   4vw, 3.5rem); }
+h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+h4 { font-size: 1.25rem; }
+
+p {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--gris);
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ── Liens ─────────────────────────────────── */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--duration) var(--ease-elegant);
+}
+a:hover {
+  opacity: 0.6;
+}
+
+/* ── Images ────────────────────────────────── */
+img, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Layout helpers ────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+}
+
+.section {
+  padding: var(--section-pad) 0;
+}
+
+/* ── Boutons ───────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease-elegant);
+  border: none;
+  background: none;
+}
+
+.btn-primary {
+  background: var(--noir);
+  color: var(--blanc-casse);
+  padding: 1rem 2.5rem;
+}
+.btn-primary:hover {
+  background: var(--bleu);
+  opacity: 1;
+}
+
+.btn-outline {
+  border: 1px solid var(--noir);
+  color: var(--noir);
+  padding: 0.875rem 2.25rem;
+}
+.btn-outline:hover {
+  background: var(--noir);
+  color: var(--blanc-casse);
+  opacity: 1;
+}
+
+.btn-ghost {
+  color: var(--noir);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid transparent;
+}
+.btn-ghost:hover {
+  border-bottom-color: var(--noir);
+  opacity: 1;
+}
+
+/* ── Ligne décorative ──────────────────────── */
+.divider {
+  width: 3rem;
+  height: 1px;
+  background: var(--or);
+  display: block;
+  margin: 1.5rem 0;
+}
+
+.divider-center {
+  margin: 1.5rem auto;
+}
+
+/* ── Ornement berbère ──────────────────────── */
+.tifinagh-ornament {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--beige);
+  opacity: 0.7;
+  user-select: none;
+}
+
+/* ── Animations ────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.9s var(--ease-elegant) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s var(--ease-elegant) both;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s;  }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s;  }
+.delay-5 { animation-delay: 0.9s;  }
+
+/* ── Hover image scale ─────────────────────── */
+.img-hover-zoom {
+  overflow: hidden;
+}
+.img-hover-zoom img {
+  transition: transform 0.8s var(--ease-elegant);
+}
+.img-hover-zoom:hover img {
+  transform: scale(1.04);
+}
+
+/* ── Grain overlay ─────────────────────────── */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ── Focus accessible ──────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--or);
+  outline-offset: 3px;
+}
+
+/* ── Utility classes ───────────────────────── */
+.text-or     { color: var(--or); }
+.text-beige  { color: var(--beige); }
+.text-gris   { color: var(--gris); }
+.bg-noir     { background-color: var(--noir); }
+.bg-ecru     { background-color: var(--ecru); }
+.bg-bleu     { background-color: var(--bleu); }
+
+.uppercase-tracked {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
