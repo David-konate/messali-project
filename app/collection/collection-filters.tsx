@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -17,18 +17,33 @@ export default function CollectionFilters({
   const searchParams = useSearchParams()
   const paramFilter = searchParams.get('filter') as Filter | null
 
-  // Initialise avec le query param si valide, sinon 'Tout'
-  const [active, setActive] = useState<Filter>(
+  // Source de vérité unique : l'URL
+  // Quand l'URL change (footer), useSearchParams re-rend le composant
+  // → active est recalculé directement depuis l'URL, sans état parasite
+  const active: Filter =
     paramFilter && filters.includes(paramFilter) ? paramFilter : 'Tout'
-  )
+
+  // État local uniquement pour les clics sur les boutons de la page
+  // On le stocke séparément et on le prioritise sur l'URL
+  const [pageFilter, setPageFilter] = useState<Filter | null>(null)
+  const [lastUrlFilter, setLastUrlFilter] = useState<Filter>(active)
+
+  // Détecte un vrai changement d'URL (venant du footer)
+  // et réinitialise le filtre local
+  if (active !== lastUrlFilter) {
+    setLastUrlFilter(active)
+    setPageFilter(null)
+  }
+
+  const currentFilter: Filter = pageFilter ?? active
 
   const filtered = products.filter((p) => {
-    if (active === 'Tout') return true
-    if (active === 'QADIM') return p.collection === 'qadim'
-    if (active === 'MIZAN') return p.collection === 'mizan'
-    if (active === 'Femme') return p.category === 'femme'
-    if (active === 'Homme') return p.category === 'homme'
-    if (active === 'Enfant') return p.category === 'enfant'
+    if (currentFilter === 'Tout') return true
+    if (currentFilter === 'QADIM') return p.collection === 'qadim'
+    if (currentFilter === 'MIZAN') return p.collection === 'mizan'
+    if (currentFilter === 'Femme') return p.category === 'femme'
+    if (currentFilter === 'Homme') return p.category === 'homme'
+    if (currentFilter === 'Enfant') return p.category === 'enfant'
     return true
   })
 
@@ -50,19 +65,20 @@ export default function CollectionFilters({
         {filters.map((f) => (
           <button
             key={f}
-            onClick={() => setActive(f)}
-            aria-pressed={active === f}
+            onClick={() => setPageFilter(f)}
+            aria-pressed={currentFilter === f}
             style={{
               fontFamily: 'var(--font-sans)',
               fontSize: '0.65rem',
-              fontWeight: active === f ? 500 : 300,
+              fontWeight: currentFilter === f ? 500 : 300,
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
               padding: '0.5rem 1.25rem',
               border: '1px solid',
-              borderColor: active === f ? 'var(--noir)' : 'var(--gris-clair)',
-              background: active === f ? 'var(--noir)' : 'transparent',
-              color: active === f ? 'var(--blanc-casse)' : 'var(--gris)',
+              borderColor:
+                currentFilter === f ? 'var(--noir)' : 'var(--gris-clair)',
+              background: currentFilter === f ? 'var(--noir)' : 'transparent',
+              color: currentFilter === f ? 'var(--blanc-casse)' : 'var(--gris)',
               cursor: 'pointer',
               transition: 'all 0.25s ease',
             }}

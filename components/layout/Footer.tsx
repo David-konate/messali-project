@@ -1,11 +1,9 @@
-import Link from 'next/link'
+'use client'
 
-const footerLinks = {
-  univers: [
-    { href: '/collection', label: 'Collection' },
-    { href: '/collection?filter=QADIM', label: 'QADIM' },
-    { href: '/collection?filter=MIZAN', label: 'MIZAN' },
-  ],
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+
+const staticLinks = {
   marque: [
     { href: '/about', label: 'Notre histoire' },
     { href: '/contact', label: 'Contact' },
@@ -19,6 +17,12 @@ const footerLinks = {
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const router = useRouter()
+
+  // Force un rechargement du filtre même si on est déjà sur la page
+  function goToFilter(filter: string) {
+    router.push(`/collection?filter=${filter}&t=${Date.now()}`)
+  }
 
   return (
     <footer
@@ -102,7 +106,7 @@ export default function Footer() {
               <br />
               Maison de création, pièces en séries limitées.
             </p>
-            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '1rem' }}>
               <SocialLink href="https://instagram.com" label="Instagram">
                 <svg
                   width="16"
@@ -138,9 +142,66 @@ export default function Footer() {
             </div>
           </div>
 
-          <FooterColumn title="Univers" links={footerLinks.univers} />
-          <FooterColumn title="La marque" links={footerLinks.marque} />
-          <FooterColumn title="Informations" links={footerLinks.legal} />
+          {/* Colonne Univers — boutons pour forcer le rechargement du filtre */}
+          <div>
+            <p
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: '0.6rem',
+                fontWeight: 500,
+                letterSpacing: '0.25em',
+                textTransform: 'uppercase',
+                color: 'var(--or)',
+                marginBottom: '1.25rem',
+              }}
+            >
+              Univers
+            </p>
+            <ul
+              style={{
+                listStyle: 'none',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.75rem',
+              }}
+            >
+              <li>
+                <Link
+                  href="/collection"
+                  className="footer-nav-link"
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '0.75rem',
+                    fontWeight: 300,
+                    letterSpacing: '0.08em',
+                    color: 'rgba(245,240,232,0.55)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  Collection
+                </Link>
+              </li>
+              <li>
+                <button
+                  onClick={() => goToFilter('QADIM')}
+                  className="footer-nav-link footer-filter-btn"
+                >
+                  QADIM
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => goToFilter('MIZAN')}
+                  className="footer-nav-link footer-filter-btn"
+                >
+                  MIZAN
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <FooterColumn title="La marque" links={staticLinks.marque} />
+          <FooterColumn title="Informations" links={staticLinks.legal} />
         </div>
 
         {/* ── Barre du bas ── */}
@@ -192,11 +253,17 @@ export default function Footer() {
       <style>{`
         .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
         @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr !important; } }
-        @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr !important; } }
-        .footer-logo-link { transition: opacity 0.3s ease; }
-        .footer-logo-link:hover { opacity: 0.7 !important; }
-        .footer-nav-link { transition: color 0.3s ease; }
-        .footer-nav-link:hover { color: var(--blanc-casse) !important; }
+        @media (max-width: 520px)  { .footer-grid { grid-template-columns: 1fr !important; } }
+        .footer-logo-link  { transition: opacity 0.3s ease; }
+        .footer-logo-link:hover  { opacity: 0.7 !important; }
+        .footer-nav-link   { transition: color 0.3s ease; }
+        .footer-nav-link:hover   { color: var(--blanc-casse) !important; }
+        .footer-filter-btn {
+          background: none; border: none; padding: 0; cursor: pointer;
+          font-family: var(--font-sans); font-size: 0.75rem; font-weight: 300;
+          letter-spacing: 0.08em; color: rgba(245,240,232,0.55);
+          text-align: left;
+        }
         .footer-social-link { transition: border-color 0.3s ease, color 0.3s ease; }
         .footer-social-link:hover { border-color: var(--or) !important; color: var(--or-clair) !important; }
       `}</style>

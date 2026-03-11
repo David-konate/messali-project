@@ -25,7 +25,7 @@ export const products: Product[] = [
         tifinagh: 'ⵇⴷⵉⵎ',
         subtitle: "L'originel — Femme",
         tagline: 'La transmission dans chaque couture.',
-        price: 0, // **** Remplacer par le prix réel en centimes (ex: 28900 pour 289€)
+        price: 15000, // **** Remplacer par le prix réel en centimes (ex: 28900 pour 289€)
         category: 'femme',
         description:
             "Ensemble sobre et affirmé. Pensé comme une silhouette ancrée, il allie lignes structurées et présence silencieuse. Une élégance intemporelle, une dignité sans bruit.",
@@ -49,7 +49,7 @@ export const products: Product[] = [
         tifinagh: 'ⵇⴷⵉⵎ',
         subtitle: "L'originel — Homme",
         tagline: 'La transmission dans chaque couture.',
-        price: 0, // ****
+        price: 15000, // ****
         category: 'homme',
         description:
             "Ensemble sobre et affirmé. Lignes structurées, présence silencieuse. Pour ceux qui avancent avec la mémoire de ceux qui les ont précédés.",
@@ -72,7 +72,7 @@ export const products: Product[] = [
         tifinagh: 'ⵇⴷⵉⵎ',
         subtitle: "L'originel — Enfant",
         tagline: 'Transmettre dès le premier jour.',
-        price: 0, // ****
+        price: 15000, // ****
         category: 'enfant',
         description:
             "La même silhouette ancrée, adaptée aux plus jeunes. Une élégance sobre et digne, pour grandir dans la transmission.",
@@ -95,7 +95,7 @@ export const products: Product[] = [
         tifinagh: 'ⵎⵉⵣⴰⵏ',
         subtitle: "L'équilibre — Femme",
         tagline: 'Exister sans s\'expliquer.',
-        price: 0, // ****
+        price: 15000, // ****
         category: 'femme',
         description:
             "Robe droite, structurée. Elle ne suit ni tendance ni genre. Sa présence repose sur la ligne, l'axe, la régularité. Pour celles qui avancent avec stabilité et présence.",
@@ -119,7 +119,7 @@ export const products: Product[] = [
         tifinagh: 'ⵎⵉⵣⴰⵏ',
         subtitle: "L'équilibre — Homme",
         tagline: 'Exister sans s\'expliquer.',
-        price: 0, // ****
+        price: 15000, // ****
         category: 'homme',
         description:
             "Pièce droite et structurée, mixte par nature. Ni tendance, ni genre — une présence axiale, intemporelle. Pour ceux qui avancent sans bruit.",
@@ -142,7 +142,7 @@ export const products: Product[] = [
         tifinagh: 'ⵎⵉⵣⴰⵏ',
         subtitle: "L'équilibre — Enfant",
         tagline: 'L\'équilibre, dès le début.',
-        price: 0, // ****
+        price: 15000, // ****
         category: 'enfant',
         description:
             "MIZAN adapté aux enfants. La même ligne droite, la même sobriété. Une pièce famille, cohérente avec l'ADN MESSALI.",
