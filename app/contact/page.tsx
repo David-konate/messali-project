@@ -228,14 +228,7 @@ export default function ContactPage() {
                   {/* **** Handle Instagram */}
                   @****
                 </SocialBtn>
-                <SocialBtn
-                  href={
-                    `https://pinterest.com/` /* **** Ajouter l'URL Pinterest */
-                  }
-                  label="Pinterest"
-                >
-                  Pinterest
-                </SocialBtn>
+          
               </div>
             </div>
           </div>
